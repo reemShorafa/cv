@@ -1,0 +1,332 @@
+@media (max-width: 1023px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* عدل أي عناصر ثانية لازم تغيرها للون غامق حسب التصميم */
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Sidebar: completely off-canvas and hidden until toggled */
+  .container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: min(320px, 80%);
+    background: var(--container);
+    z-index: 2500;
+    padding: 10px;
+    box-sizing: border-box;
+    transform: translateX(-120%); /* fully hidden */
+    transition: transform 320ms cubic-bezier(0.22, 0.9, 0.32, 1),
+      visibility 320ms linear, box-shadow 320ms ease;
+    will-change: transform, visibility;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  /* When open, show the sidebar as an overlay sized for the screen */
+  .container.show {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    box-shadow: 0 18px 40px rgba(14, 14, 14, 0.35);
+  }
+
+  /* Ensure the menu icon is visible and on top */
+  #menuIcon {
+    display: block;
+    z-index: 3000;
+  }
+
+  /* nav only visible when sidebar is shown */
+  header .container:not(.show) nav {
+    display: none !important;
+  }
+  header .container.show nav {
+    display: block !important;
+  }
+
+  /* animate nav links: hidden by default on small screens, slide in when .show */
+  header .container nav a {
+    display: block; /* ensure block for easier spacing */
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 260ms ease, transform 260ms ease;
+  }
+  header .container.show nav a {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  header .container.show nav a:nth-child(1) {
+    transition-delay: 0.06s;
+  }
+  header .container.show nav a:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  header .container.show nav a:nth-child(3) {
+    transition-delay: 0.14s;
+  }
+  header .container.show nav a:nth-child(4) {
+    transition-delay: 0.18s;
+  }
+  header .container.show nav a:nth-child(5) {
+    transition-delay: 0.22s;
+  }
+  header .container.show nav a:nth-child(6) {
+    transition-delay: 0.26s;
+  }
+
+  /* Force main content to not reserve left space from desktop sidebar */
+  #hero,
+  .sec2,
+  .services,
+  .WorkShowcase,
+  .currentNews,
+  .contactMe,
+  footer {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* stack containers and prevent overlap */
+  #hero,
+  .sec2,
+  .services,
+  .WorkShowcase,
+  .currentNews,
+  .contactMe,
+  .sec2,
+  .sec6container,
+  .sec3container,
+  .sec4div,
+  .sec5div {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* make images fluid */
+  .imageFarem,
+  .imageFarem img,
+  .imageContainer img,
+  .sec5div img,
+  .sec4div img {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* Fix the floating info box so it doesn't overlap hero image on mobile */
+  .sqinfo {
+    position: static !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 18px auto !important;
+    width: calc(100% - 36px) !important;
+  }
+
+  /* Forms and inputs */
+  .form {
+    margin-top: 20px !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .massege input {
+    width: 100% !important;
+    height: 140px !important;
+  }
+  .input {
+    width: 100% !important;
+  }
+
+  /* Footer stacking */
+  footer {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 20px !important;
+    margin-left: 0 !important;
+  }
+
+  footer p {
+    text-align: center !important;
+    margin-left: 0 !important;
+  }
+
+  /* prevent background scrolling when sidebar open */
+  body.no-scroll {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* backdrop that appears behind the sidebar */
+  #backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2000;
+    display: none;
+    transition: opacity 240ms ease, visibility 240ms ease;
+    visibility: hidden;
+    opacity: 0;
+  }
+  #backdrop.visible {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* reduce huge fixed heights that cause overflow */
+  .currentNews {
+    height: auto !important;
+    padding-bottom: 28px !important;
+  }
+
+  /* Use a responsive grid for the blog/work items */
+  .sec5div {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 18px !important;
+    align-items: start !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Make each card flexible and remove fixed width/height that caused overflow */
+  .webDesign,
+  .socialMedia2,
+  .DJTMARK,
+  .WDE {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 12px !important;
+    background: var(--background) !important;
+  }
+
+  /* Ensure images fill their card without breaking layout */
+  .sec5div img,
+  .imageContainer img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: cover !important;
+  }
+
+  /* Limit image height on larger cards to keep consistent card sizes */
+  .sec5div .imageContainer img,
+  .webDesign img {
+    max-height: 340px !important;
+  }
+}
+
+/* Tablet breakpoint adjustments (<=1024px) */
+@media (max-width: 1024px) {
+  .sec3container,
+  .sec4div,
+  .sec5div {
+    gap: 22px;
+  }
+
+  /* make service cards 2-up on tablets */
+  .website,
+  .SeoMarketing,
+  .ecommerce,
+  .graphicDesign,
+  .digitalMarketing,
+  .socialMedia {
+    width: calc(50% - 18px) !important;
+    height: auto !important;
+  }
+
+  .imageFarem img {
+    width: 100%;
+    height: auto;
+  }
+
+  .sec5div {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+  .sec5div .imageContainer img,
+  .webDesign img {
+    max-height: 300px !important;
+  }
+}
+
+/* Small phones (<=480px) fine tuning */
+@media (max-width: 480px) {
+  /* make service cards full width on small phones */
+  .website,
+  .SeoMarketing,
+  .ecommerce,
+  .graphicDesign,
+  .digitalMarketing,
+  .socialMedia {
+    width: 100% !important;
+    padding: 14px !important;
+    box-sizing: border-box;
+  }
+
+  /* blog / work items stack and shrink images */
+  .webDesign,
+  .socialMedia2,
+  .DJTMARK,
+  .WDE {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .sec5div img,
+  .imageContainer img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* smaller paddings for very small screens */
+  .sec2,
+  .services,
+  .WorkShowcase,
+  .currentNews,
+  .contactMe {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+
+  /* ensure hero image doesn't overflow and sqinfo sits below it */
+  #hero img {
+    max-height: 46vh;
+    object-fit: cover;
+  }
+
+  .sec5div {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .sec5div .imageContainer img,
+  .webDesign img {
+    max-height: 220px !important;
+  }
+  .sec5div {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+}
